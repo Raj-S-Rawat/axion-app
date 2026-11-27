@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: query
+spec:
+  selector:
+    matchLabels:
+      app: query
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        app: query
+    spec:
+      containers:
+      - name: query
+        image: movateacr.azurecr.io/telemetry:latest
+        ports:
+        - containerPort: 8000
+        env:
+        - name: POSTGRES_USER
+          value: admin
+        - name: POSTGRES_PASSWORD
+          value: qwerty@123456
+        - name: DATABASE_URL
+          value: postgresql://admin:qwerty%40123456@postgres-service:5432/axionDB

@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ingestion
+spec:
+  selector:
+    matchLabels:
+      app: ingestion
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        app: ingestion
+    spec:
+      containers:
+      - name: ingestion
+        image: movateacr.azurecr.io/ingestion:latest
+        ports:
+        - containerPort: 8000
+        env:
+        - name: POSTGRES_USER
+          value: admin
+        - name: POSTGRES_PASSWORD
+          value: qwerty@123456
+        - name: DATABASE_URL
+          value: postgresql://admin:qwerty%40123456@postgres-service:5432/axionDB
